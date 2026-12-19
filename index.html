@@ -292,63 +292,53 @@
 </script>
 
     <style>
-      /* Home page only. */
-      .home-wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
-      .home-nav { display: flex; align-items: center; justify-content: space-between; padding: 32px 0; }
-      .home-nav img { height: 36px; width: auto; display: block; }
-      .home-nav .nav-work { font-size: 14px; text-transform: uppercase; letter-spacing: 0.08em; color: #1a1a1a; text-underline-offset: 4px; }
-      .home-nav .nav-work:hover { text-decoration: underline; }
-
-      .home-hero { display: grid; grid-template-columns: 2fr 3fr; gap: 64px; align-items: center; padding-top: 16px; }
-      .home-photo { height: 420px; aspect-ratio: 768 / 840; justify-self: center; cursor: default; }
+      /* Home page only. One screen, everything centered. */
+      html, body { height: 100%; }
+      body { overflow-y: auto; }
+      .home { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center;
+              justify-content: center; text-align: center; padding: clamp(12px, 2.5vh, 32px) 24px; }
+      .home-inner { width: 100%; max-width: 720px; display: flex; flex-direction: column; align-items: center; }
+      .home-photo { height: clamp(120px, 22vh, 240px); aspect-ratio: 768 / 840; }
       .home-photo img { width: 100%; height: 100%; object-fit: contain; display: block; }
       .flip-container.is-flipped .flipper { transform: rotateY(180deg); }
-      .home-text { animation: home-fade 500ms ease-out both; }
+      .home-text { animation: home-fade 500ms ease-out both; width: 100%; }
       @keyframes home-fade { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
-      .home-name { font-size: 56px; line-height: 1.05; font-weight: 700; color: #111; letter-spacing: -0.02em; }
-      .home-tagline { font-size: 20px; font-weight: 400; color: #333; margin-top: 16px; line-height: 1.4; }
+      .home-name { margin-top: clamp(8px, 1.6vh, 16px); font-size: clamp(34px, 5.2vh, 48px); line-height: 1.05; font-weight: 700;
+                   color: #111; letter-spacing: -0.02em; }
+      .home-tagline { margin-top: 8px; font-size: clamp(15px, 2vh, 18px); color: #333; }
 
-      .home-contact { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 24px; }
-      .home-contact .item { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: #2b2b2b; }
-      .home-contact .item svg { flex: 0 0 auto; }
+      .home-contact { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; margin-top: clamp(12px, 2vh, 20px); }
+      .home-contact .item { position: relative; display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: #2b2b2b; }
       .home-contact a.item:hover, .home-contact .email:hover { color: #000; }
       .home-contact a.item:hover .label, .home-contact .email:hover .label { text-decoration: underline; text-underline-offset: 3px; }
       .home-contact .email { cursor: pointer; user-select: text; }
-      .home-contact .copied { font-size: 13px; color: #777; opacity: 0; transition: opacity 150ms; }
+      /* Floats below the address so it never adds width to the row. */
+      .home-contact .copied { position: absolute; left: 50%; top: 100%; transform: translateX(-50%); margin-top: 2px;
+                              font-size: 12px; color: #777; opacity: 0; transition: opacity 150ms; pointer-events: none; }
       .home-contact .copied.show { opacity: 1; }
 
-      .home-col { max-width: 680px; margin: 0 auto; }
-      .home-bio { margin-top: 96px; }
-      .home-bio p { font-size: 18px; line-height: 1.7; font-weight: 400; color: #2b2b2b; }
-      .home-bio p + p { margin-top: 24px; }
+      .home-bio { margin-top: clamp(12px, 2.4vh, 28px); }
+      .home-bio p { font-size: clamp(14px, 1.9vh, 17px); line-height: 1.55; color: #2b2b2b; }
+      .home-bio p + p { margin-top: clamp(8px, 1.4vh, 14px); }
       .home-bio a { color: #111; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
                     text-decoration-color: #bbb; transition: text-decoration-color 150ms; }
       .home-bio a:hover { text-decoration-color: #111; }
-      .home-clients { margin-top: 80px; padding-top: 40px; border-top: 1px solid #ddd; }
-      .home-clients h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: #777; font-weight: 500; }
-      .home-clients p { margin-top: 16px; font-size: 17px; color: #2b2b2b; font-weight: 400; line-height: 1.9; }
-      .home-clients p span { color: #aaa; margin: 0 0.35em; }
 
-      .home-footer { margin-top: 80px; padding-bottom: 64px; text-align: center; font-size: 13px; color: #888; }
+      .home-clients { margin-top: clamp(10px, 2vh, 24px); font-size: 13px; line-height: 1.6; color: #555; }
+      .home-clients strong { font-weight: 500; color: #2b2b2b; }
+
+      .home-logo { margin-top: clamp(12px, 2.4vh, 28px); height: 28px; width: auto; display: block; }
 
       @media (max-width: 767px) {
-        .home-nav { padding: 24px 0; }
-        .home-hero { grid-template-columns: 1fr; gap: 28px; padding-top: 0; }
-        .home-photo { height: 260px; }
-        .home-name { font-size: 40px; }
-        .home-tagline { font-size: 18px; }
-        .home-bio { margin-top: 64px; }
+        .home { justify-content: flex-start; padding-top: 32px; padding-bottom: 32px; }
+        .home-photo { height: 200px; }
+        .home-name { font-size: 36px; }
       }
     </style>
 </head>
   <body class="text-gray-700">
-    <div class="home-wrap">
-      <nav class="home-nav" aria-label="Main">
-        <a href="/" aria-label="Eli Perrett home"><img src="assets/eli-logo-20260717.png" alt="Eli Perrett Creative"></a>
-        <a href="/work/" class="nav-work">Work</a>
-      </nav>
-
-      <section class="home-hero">
+    <main class="home">
+      <div class="home-inner">
         <div class="flip-container home-photo" id="headshot">
           <div class="flipper w-full h-full">
             <div class="front w-full h-full">
@@ -359,51 +349,46 @@
             </div>
           </div>
         </div>
+
         <div class="home-text">
           <h1 class="home-name">Eli Perrett</h1>
           <p class="home-tagline">3D Visualization + Creative Production + Project Management</p>
           <div class="home-contact">
             <span class="item email" id="copy-email" title="Click to copy">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M2 4h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm.4 2L12 12.6 21.6 6H2.4zM22 7.6l-9.43 6.5a1 1 0 0 1-1.14 0L2 7.6V18h20V7.6z"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M2 4h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm.4 2L12 12.6 21.6 6H2.4zM22 7.6l-9.43 6.5a1 1 0 0 1-1.14 0L2 7.6V18h20V7.6z"/></svg>
               <span class="label">eperrett11@gmail.com</span>
               <span class="copied" aria-live="polite">Copied</span>
             </span>
             <a class="item" href="https://www.linkedin.com/in/eli-perrett" target="_blank" rel="noopener noreferrer">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
                                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
                            </svg>
               <span class="label">LinkedIn</span>
             </a>
             <a class="item" href="https://www.instagram.com/eperrett" target="_blank" rel="noopener noreferrer">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0 3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.162 6.162 6.162 6.162-2.759 6.162-6.162-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44 1.441-.645 1.441-1.44-.645-1.44-1.441-1.44z"/>
                             </svg>
               <span class="label">Instagram</span>
             </a>
           </div>
         </div>
-      </section>
 
-      <section class="home-col home-bio">
-        <p>I&rsquo;m a Senior Project Manager at <a href="https://binyanstudios.com" target="_blank" rel="noopener">Binyan Studios</a>, where I lead creative teams producing visualization for developers, architects and hospitality brands. I handle the client relationships, schedules, budgets and vendors, and I still stay hands-on with the modeling and rendering.</p>
-        <p>My background is in landscape architecture and ski resort design at Mountainworks. From there I ran visualization at Boldr, co-founded Apex Visualization, and started my own freelance 3D studio. Along the way I&rsquo;ve worked on large urban developments, resort masterplans, real estate campaigns, brand activations, bespoke interiors and product visualization. You can see some of it <a href="/work/">here</a>.</p>
-        <p>When I&rsquo;m not at my desk, I&rsquo;m usually outside skiing, cycling, surfing, or looking for the next adventure.</p>
-      </section>
+        <section class="home-bio">
+          <p>I&rsquo;m a 3D visualization artist and creative producer. I run my own freelance 3D visualization studio, modeling, lighting and rendering projects end to end, and I&rsquo;m a Senior Project Manager at <a href="https://binyanstudios.com" target="_blank" rel="noopener">Binyan Studios</a>, where I lead creative teams producing visualization for developers, architects and hospitality brands.</p>
+          <p>My background is in landscape architecture and ski resort design at Mountainworks. From there I ran visualization at Boldr and co-founded Apex Visualization. Along the way I&rsquo;ve worked on large urban developments, resort masterplans, real estate campaigns, brand activations, bespoke interiors and product visualization. You can see some of it <a href="/work/">here</a>.</p>
+          <p>When I&rsquo;m not at my desk, I&rsquo;m usually outside skiing, cycling, surfing, or looking for the next adventure. Based in Bend, Oregon.</p>
+        </section>
 
-      <section class="home-col home-clients">
-        <h2>Companies I&rsquo;ve worked with</h2>
-        <p>Oakley <span aria-hidden="true">&middot;</span> Scout Campers <span aria-hidden="true">&middot;</span> The Infatuation <span aria-hidden="true">&middot;</span> Aman <span aria-hidden="true">&middot;</span> Four Seasons <span aria-hidden="true">&middot;</span> Ritz-Carlton <span aria-hidden="true">&middot;</span> Mandarin Oriental <span aria-hidden="true">&middot;</span> Pendry <span aria-hidden="true">&middot;</span> Marriott <span aria-hidden="true">&middot;</span> Discovery Land Company <span aria-hidden="true">&middot;</span> Related Companies <span aria-hidden="true">&middot;</span> Tishman Speyer <span aria-hidden="true">&middot;</span> KPF <span aria-hidden="true">&middot;</span> Hines <span aria-hidden="true">&middot;</span> Greystar <span aria-hidden="true">&middot;</span> CIM Group</p>
-      </section>
+        <p class="home-clients"><strong>Companies I&rsquo;ve worked with:</strong> Oakley, Scout Campers, The Infatuation, Aman, Four Seasons, Ritz-Carlton, Mandarin Oriental, Pendry, Marriott, Discovery Land Company, Related Companies, Tishman Speyer, KPF, Hines, Greystar, CIM Group.</p>
 
-      <footer class="home-footer">Based in Bend, Oregon</footer>
-    </div>
+        <img src="assets/eli-logo-20260717.png" alt="Eli Perrett Creative" class="home-logo">
+      </div>
+    </main>
 
     <script>
       const canHover = window.matchMedia('(hover: hover)').matches;
       if (canHover) document.body.classList.add('can-hover');
-      // Touch devices have no hover, so a tap flips the headshot instead.
-      const headshot = document.getElementById('headshot');
-      if (!canHover) headshot.addEventListener('click', () => headshot.classList.toggle('is-flipped'));
 
       const emailEl = document.getElementById('copy-email');
       const copiedEl = emailEl.querySelector('.copied');
