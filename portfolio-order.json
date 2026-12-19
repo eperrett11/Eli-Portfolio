@@ -3,6 +3,13 @@
   "notes": "Featured items appear first, then all other visible media is shuffled using shuffleSeed. The default featured list controls eliperrett.com. Audience versions can be shared with ?version=brand or ?version=studio and use the audiences presets below. To change random order later, update the matching shuffleSeed. Add paths to featured to keep them at the top, add paths to hidden to hide without deleting media, and use metadata for aspectRatio/title/description overrides.",
   "shuffleSeed": "2026-05-29-104912",
   "featured": [
+    "media/Ted Craig Wallride Fisheye.jpg",
+    "videos/Ted Craig Pump Track.mp4",
+    "media/Los Alamos Yard 1.jpg",
+    "media/Ted Craig Flow Zone.jpg",
+    "videos/Ted Craig Shark Fin.mp4",
+    "media/Ted Craig Pump Track.jpg",
+    "videos/Ted Craig Flow Zone.mp4",
     "media/3A-Bishop_Ranch_Cafe.jpg",
     "videos/2B-Adventurer_Camper_Cinemagraph.mp4",
     "media/1A-Adventurer_Camper_Exterior.jpg",
@@ -341,6 +348,14 @@
     "media/Mapleton Bike Park 3.jpg": {
       "aspectRatio": 1.7756,
       "title": "Mapleton Bike Park"
+    },
+    "media/Ted Craig Wallride Fisheye.jpg": {
+      "aspectRatio": 1.0,
+      "title": "Ted Craig Bike Park - Wall Ride"
+    },
+    "media/Ted Craig Dirt Launch Fisheye.jpg": {
+      "aspectRatio": 1.0,
+      "title": "Ted Craig Bike Park - Dirt Jump Launch"
     }
   }
 }
