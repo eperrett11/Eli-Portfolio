@@ -321,17 +321,13 @@
       .home-bio p { font-size: clamp(14px, 1.8vh, 16px); line-height: 1.55; color: #2b2b2b; text-wrap: pretty; }
       .home-clients { text-wrap: pretty; }
       .home-div { display: inline-block; width: 1px; height: 0.95em; background: #b5b5b5; margin: 0 14px; vertical-align: -0.12em; }
-      /* Outline button; on hover a dark fill sweeps in from the left. */
-      .home-work { position: relative; overflow: hidden; isolation: isolate; display: inline-flex; align-items: center; gap: 8px;
-                   margin-top: clamp(18px, 3vh, 28px); padding: 10px 24px; border: 1px solid #111; border-radius: 999px;
-                   background: transparent; font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.12em;
-                   color: #111; transition: color 300ms cubic-bezier(0.22, 1, 0.36, 1); }
-      .home-work::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #111; border-radius: inherit;
-                           transform: scaleX(0); transform-origin: left center; transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1); }
-      .home-work:hover, .home-work:focus-visible { color: #fff; }
-      .home-work:hover::before, .home-work:focus-visible::before { transform: scaleX(1); }
-      .home-work span { display: inline-block; transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1); }
-      .home-work:hover span { transform: translateX(4px); }
+      /* Plain text link that matches the contact row; underline darkens and the arrow nudges on hover. */
+      .home-work { display: inline-flex; align-items: center; gap: 6px; margin-top: clamp(16px, 2.6vh, 24px);
+                   font-size: 15px; font-weight: 500; color: #111; text-decoration: underline; text-decoration-thickness: 1px;
+                   text-underline-offset: 5px; text-decoration-color: #bbb; transition: text-decoration-color 200ms; }
+      .home-work:hover, .home-work:focus-visible { text-decoration-color: #111; }
+      .home-work span { display: inline-block; transition: transform 200ms ease-out; }
+      .home-work:hover span { transform: translateX(3px); }
       .home-bio p + p { margin-top: clamp(8px, 1.4vh, 14px); }
       .home-bio a { color: #111; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
                     text-decoration-color: #bbb; transition: text-decoration-color 150ms; }
@@ -348,7 +344,7 @@
         .home-photo { height: clamp(90px, 15vh, 130px); }
         .home-name { font-size: 32px; }
         .home-inner { --stack: 9px; }
-        .home-work { margin-top: 14px; padding: 8px 18px; }
+        .home-work { margin-top: 12px; }
         .home-bio { margin-top: 16px; }
         .home-bio p + p { margin-top: 8px; }
         .home-clients { margin-top: 18px; }
@@ -401,7 +397,7 @@
         </div>
 
         <section class="home-bio">
-          <p>Hi, I&rsquo;m Eli. Design visualization is changing fast, and I think the people who understand both the craft and the tech are going to shape what comes next. Today I&rsquo;m a Senior Project Manager at Binyan Studios, and I also run my own freelance 3D visualization studio. Lately I&rsquo;ve been digging into AI-driven technical workflows, building custom scripted tools to improve modeling and rendering production. I&rsquo;ve also developed workflows for operations and management that help me run large projects more effectively.</p>
+          <p>Hi, I&rsquo;m Eli. Design visualization is changing fast, and I think the people who understand both the craft and the tech are going to shape what comes next. Today I&rsquo;m a Senior Project Manager at BINYAN, and I also run my own freelance 3D visualization studio. Lately I&rsquo;ve been digging into AI-driven technical workflows, building custom scripted tools to improve modeling and rendering production. I&rsquo;ve also developed workflows for operations and management that help me run large projects more effectively.</p>
           <p>I started out in landscape architecture, working on ski resort design and alpine destination planning. From there I co-founded a visualization studio and went on to lead creative teams producing everything from stills and animation to interactive tours and brand activations, for developers, architects, hospitality brands and outdoor recreation clients.</p>
           <p>When I&rsquo;m not at my desk, I&rsquo;m usually outside skiing, cycling, surfing, or looking for the next adventure.<br>Currently based in Bend, Oregon.</p>
         </section>
