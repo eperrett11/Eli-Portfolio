@@ -2,6 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="format-detection" content="email=no, telephone=no">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <base href="/" />
     <title>Eli Perrett</title>
@@ -312,6 +313,8 @@
       .home-contact a.item:hover, .home-contact .email:hover { color: #000; }
       .home-contact a.item:hover .label, .home-contact .email:hover .label { text-decoration: underline; text-underline-offset: 3px; }
       .home-contact .email { cursor: pointer; user-select: text; }
+      /* Phones auto-link email addresses; keep it looking like the other links. */
+      .home-contact .email a, a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !important; font: inherit !important; }
       /* Floats below the address so it never adds width to the row. */
       .home-contact .copied { position: absolute; left: 50%; top: 100%; transform: translateX(-50%); margin-top: 2px;
                               font-size: 12px; color: #777; opacity: 0; transition: opacity 150ms; pointer-events: none; }
