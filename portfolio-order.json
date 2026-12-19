@@ -38,25 +38,24 @@
       "shuffleSeed": "studio-2026-07-28-01",
       "featured": [
         "media/Palisades.jpg",
-        "assets/studio/render-4.webp",
         "media/4C-Timberview.jpg",
         "media/Skistar Lodge Aerial.jpg",
         "media/2B-Heli Ski Lodge.jpg",
         "media/2A-Okhissa_Lake.jpg",
         "media/VALLEY RESORT PLANE.jpg",
-        "assets/studio/render-7.webp",
+        "media/Mapleton Bike Park 1.jpg",
         "videos/Entertainment Center.mp4",
         "media/Emery_Yards.jpg",
         "media/Keystone Aerial.jpg",
         "media/3C-Vail_Masterplan.jpg",
         "media/1B-Industrial Road.jpg",
-        "assets/studio/16.webp",
+        "media/Mapleton Bike Park 3.jpg",
         "media/Vintage_Farms.jpg",
         "media/Lloyd_Center_Masterplan.jpg",
         "media/Hatley Pointe.jpg",
         "media/Okhissa_Lake_Lodge.jpg",
         "media/Stagecoach Aerial.jpg",
-        "assets/studio/render-2.webp",
+        "media/Mapleton Bike Park 2.jpg",
         "media/Industrial Road Patio.jpg",
         "media/Kiroro Aerial.jpg",
         "videos/Oakley Vision Performance Center.mp4",
@@ -259,22 +258,6 @@
     "videos/2D-Adventurer_Camper_Interior_Portrait.mp4": {
       "aspectRatio": 0.5625
     },
-    "assets/studio/render-7.webp": {
-      "aspectRatio": 0.798828125,
-      "title": "Mapleton Bike Park"
-    },
-    "assets/studio/render-4.webp": {
-      "aspectRatio": 1.7716262975778547,
-      "title": "Mapleton Bike Park"
-    },
-    "assets/studio/render-2.webp": {
-      "aspectRatio": 0.80126953125,
-      "title": "Mapleton Bike Park"
-    },
-    "assets/studio/16.webp": {
-      "aspectRatio": 1.7762359063313096,
-      "title": "Mapleton Bike Park"
-    },
     "media/Ted Craig Aerial Close.jpg": {
       "aspectRatio": 1.7781,
       "title": "Ted Craig Bike Park - Aerial Close"
@@ -346,12 +329,18 @@
     "media/Los Alamos Yard 2.jpg": {
       "aspectRatio": 1.5069,
       "title": "Los Alamos - Yard 2"
+    },
+    "media/Mapleton Bike Park 1.jpg": {
+      "aspectRatio": 0.7988,
+      "title": "Mapleton Bike Park"
+    },
+    "media/Mapleton Bike Park 2.jpg": {
+      "aspectRatio": 0.8013,
+      "title": "Mapleton Bike Park"
+    },
+    "media/Mapleton Bike Park 3.jpg": {
+      "aspectRatio": 1.7756,
+      "title": "Mapleton Bike Park"
     }
-  },
-  "localImages": [
-    "assets/studio/render-7.webp",
-    "assets/studio/render-4.webp",
-    "assets/studio/render-2.webp",
-    "assets/studio/16.webp"
-  ]
+  }
 }
