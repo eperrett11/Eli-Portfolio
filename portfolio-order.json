@@ -274,6 +274,54 @@
     "assets/studio/16.webp": {
       "aspectRatio": 1.7762359063313096,
       "title": "Mapleton Bike Park"
+    },
+    "media/Ted Craig Aerial Close.jpg": {
+      "aspectRatio": 1.7781,
+      "title": "Ted Craig Bike Park - Aerial Close"
+    },
+    "media/Ted Craig Aerial Hero.jpg": {
+      "aspectRatio": 1.7781,
+      "title": "Ted Craig Bike Park - Aerial Hero"
+    },
+    "media/Ted Craig Dirt Jump.jpg": {
+      "aspectRatio": 1.7781,
+      "title": "Ted Craig Bike Park - Dirt Jump"
+    },
+    "media/Ted Craig Dual Slalom.jpg": {
+      "aspectRatio": 1.7781,
+      "title": "Ted Craig Bike Park - Dual Slalom"
+    },
+    "media/Ted Craig Family Zone.jpg": {
+      "aspectRatio": 1.7781,
+      "title": "Ted Craig Bike Park - Family Zone"
+    },
+    "media/Ted Craig Flow Zone.jpg": {
+      "aspectRatio": 1.7781,
+      "title": "Ted Craig Bike Park - Flow Zone"
+    },
+    "media/Ted Craig Pump Track.jpg": {
+      "aspectRatio": 1.7781,
+      "title": "Ted Craig Bike Park - Pump Track"
+    },
+    "videos/Ted Craig Flow Zone.mp4": {
+      "aspectRatio": 1.7778,
+      "title": "Ted Craig Bike Park - Flow Zone"
+    },
+    "videos/Ted Craig Shark Fin.mp4": {
+      "aspectRatio": 1.7778,
+      "title": "Ted Craig Bike Park - Shark Fin"
+    },
+    "videos/Ted Craig Pump Track.mp4": {
+      "aspectRatio": 1.7778,
+      "title": "Ted Craig Bike Park - Pump Track"
+    },
+    "media/Sunriver Rail Jam.jpg": {
+      "aspectRatio": 0.8,
+      "title": "Sunriver Rail Jam"
+    },
+    "media/Bend Brewing Rail Jam.jpg": {
+      "aspectRatio": 0.8,
+      "title": "Bend Brewing Rail Jam"
     }
   },
   "localImages": [
