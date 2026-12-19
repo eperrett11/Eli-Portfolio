@@ -425,7 +425,7 @@
       // Done in JS because some touchscreen laptops report no hover support to CSS.
       const headshot = document.getElementById('headshot');
       headshot.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') headshot.classList.add('is-flipped'); });
-      headshot.addEventListener('pointerleave', () => headshot.classList.remove('is-flipped'));
+      headshot.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') headshot.classList.remove('is-flipped'); });
       // On phones, a tap flips it; tap again to flip back.
       headshot.addEventListener('pointerup', e => { if (e.pointerType === 'touch') headshot.classList.toggle('is-flipped'); });
 

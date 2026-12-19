@@ -890,14 +890,41 @@
             const columnHeights = Array.from({ length: numColumns }, () => 0);
             const visibleItems = items.filter(item => !item.hidden);
 
-            visibleItems.forEach((item) => {
+            // Keep pieces from the same project apart: no two touching above/below or side by side.
+            // Each slot takes the earliest item in the list that doesn't clash, so the order stays close to the pinned one.
+            const projectOf = (item) => (item.project || (item.mediaPath || '').split('/').pop()
+                .replace(/\.[a-z0-9]+$/i, '').replace(/^\d+[A-Z]?-/, '').replace(/_/g, ' ')
+                .trim().toLowerCase().split(/\s+/).slice(0, 2).join(' '));
+            const placed = Array.from({ length: numColumns }, () => []);
+            const queue = [...visibleItems];
+            const LOOKAHEAD = 30;
+            // Height estimates are approximate, so treat neighbours within this margin as touching.
+            const MARGIN = 0.3;
+
+            while (queue.length) {
                 const colIndex = columnHeights
                     .map((height, index) => ({ height, index }))
                     .sort((a, b) => a.height - b.height || a.index - b.index)[0].index;
+                const top = columnHeights[colIndex];
+
+                const clashes = (item) => {
+                    const project = projectOf(item);
+                    const bottom = top + estimateItemHeight(item);
+                    const above = placed[colIndex][placed[colIndex].length - 1];
+                    if (above && above.project === project) return true;
+                    return [colIndex - 1, colIndex + 1].some(c => c >= 0 && c < numColumns &&
+                        placed[c].some(p => p.project === project && p.top < bottom + MARGIN && p.bottom > top - MARGIN));
+                };
+
+                let pick = queue.slice(0, LOOKAHEAD).findIndex(item => !clashes(item));
+                if (pick === -1) pick = 0;
+                const [item] = queue.splice(pick, 1);
+                const height = estimateItemHeight(item);
 
                 columns[colIndex].appendChild(createGridItem(item));
-                columnHeights[colIndex] += estimateItemHeight(item);
-            });
+                placed[colIndex].push({ project: projectOf(item), top, bottom: top + height });
+                columnHeights[colIndex] += height;
+            }
             
             columns.forEach(col => grid.appendChild(col));
 
