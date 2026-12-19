@@ -326,8 +326,8 @@
                    padding-bottom: 3px; border-bottom: 1px solid #bbb; font-size: 17px; font-weight: 500; color: #111;
                    transition: border-color 200ms; }
       .home-work:hover, .home-work:focus-visible { border-color: #111; }
-      .home-work svg { display: block; transition: transform 200ms ease-out; }
-      .home-work:hover svg { transform: translateX(3px); }
+      .home-work span { display: inline-block; transition: transform 200ms ease-out; }
+      .home-work:hover span { transform: translateX(3px); }
       .home-bio p + p { margin-top: clamp(8px, 1.4vh, 14px); }
       .home-bio a { color: #111; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
                     text-decoration-color: #bbb; transition: text-decoration-color 150ms; }
@@ -393,7 +393,7 @@
               <span class="label">Instagram</span>
             </a>
           </div>
-          <a href="/work/" class="home-work">View my work <svg width="16" height="10" viewBox="0 0 16 10" aria-hidden="true" fill="currentColor"><rect x="0" y="4.4" width="10" height="1.2"/><path d="M9 0 L16 5 L9 10 Z"/></svg></a>
+          <a href="/work/" class="home-work">View my work <span aria-hidden="true">&rarr;</span></a>
         </div>
 
         <section class="home-bio">
