@@ -540,6 +540,11 @@
             });
         });
 
+        // Media repo thumbnails live at thumbs/<media|videos>/<name>.webp (see make_thumbs.py there).
+        function toThumbUrl(url) {
+            const m = /^(https:\/\/raw\.githubusercontent\.com\/eperrett11\/Media\/[^/]+\/)(media|videos)\/(.+)\.[^./]+$/i.exec(url || '');
+            return m ? `${m[1]}thumbs/${m[2]}/${m[3]}.webp` : '';
+        }
         const GITHUB_MEDIA_API_URL = 'https://api.github.com/repos/eperrett11/Media/contents/media';
         const GITHUB_VIDEOS_API_URL = 'https://api.github.com/repos/eperrett11/Media/contents/videos';
         const PORTFOLIO_ORDER_URL = 'portfolio-order.json';
@@ -871,7 +876,8 @@
 
             if (itemData.type === 'video') {
                 const video = document.createElement('video');
-                video.poster = isPortraitCamper ? '' : itemData.posterUrl;
+                const gridPoster = toThumbUrl(itemData.posterUrl) || itemData.posterUrl;
+                video.poster = isPortraitCamper ? '' : gridPoster;
                 video.muted = true;
                 video.loop = true;
                 video.playsInline = true;
@@ -893,7 +899,8 @@
                             item.style.aspectRatio = `${posterProbe.naturalWidth} / ${posterProbe.naturalHeight}`;
                         }
                     };
-                    posterProbe.src = itemData.posterUrl;
+                    posterProbe.onerror = () => { video.poster = itemData.posterUrl; };
+                    posterProbe.src = gridPoster;
                 }
 
                 video.addEventListener('loadedmetadata', () => {
@@ -914,7 +921,13 @@
                 contentWrapper.appendChild(video);
             } else { // 'image'
                 const img = document.createElement('img');
-                img.src = itemData.imageUrl;
+                // Grid shows a small WebP thumbnail; the modal keeps the full-size file.
+                const thumbSrc = toThumbUrl(itemData.imageUrl);
+                img.src = thumbSrc || itemData.imageUrl;
+                if (thumbSrc) {
+                    img.addEventListener('error', () => { img.src = itemData.imageUrl; }, { once: true });
+                }
+                img.decoding = 'async';
                 img.alt = itemData.title;
                 img.loading = 'lazy';
                 img.className = 'w-full h-full object-cover';

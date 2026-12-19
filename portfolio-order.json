@@ -322,6 +322,30 @@
     "media/Bend Brewing Rail Jam.jpg": {
       "aspectRatio": 0.8,
       "title": "Bend Brewing Rail Jam"
+    },
+    "media/Los Alamos Entry Day.jpg": {
+      "aspectRatio": 1.5069,
+      "title": "Los Alamos - Entry Day"
+    },
+    "media/Los Alamos Entry Dusk.jpg": {
+      "aspectRatio": 1.5069,
+      "title": "Los Alamos - Entry Dusk"
+    },
+    "media/Los Alamos Fire.jpg": {
+      "aspectRatio": 1.5069,
+      "title": "Los Alamos - Fire"
+    },
+    "media/Los Alamos Front 1.jpg": {
+      "aspectRatio": 1.5069,
+      "title": "Los Alamos - Front 1"
+    },
+    "media/Los Alamos Yard 1.jpg": {
+      "aspectRatio": 1.5069,
+      "title": "Los Alamos - Yard 1"
+    },
+    "media/Los Alamos Yard 2.jpg": {
+      "aspectRatio": 1.5069,
+      "title": "Los Alamos - Yard 2"
     }
   },
   "localImages": [
