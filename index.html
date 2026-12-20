@@ -321,6 +321,8 @@
       .home-contact .copied.show { opacity: 1; }
 
       .home-bio { margin-top: clamp(18px, 3.6vh, 40px); }
+      /* Wide monitors: room for the first bio line to sit on one line. */
+      @media (min-width: 1200px) { .home-inner { max-width: 940px; } }
       .home-bio p { font-size: clamp(14px, 1.8vh, 16px); line-height: 1.55; color: #2b2b2b; text-wrap: pretty; }
       .home-clients { text-wrap: pretty; }
       .home-div { display: inline-block; width: 1px; height: 0.95em; background: #b5b5b5; margin: 0 14px; vertical-align: -0.12em; }
